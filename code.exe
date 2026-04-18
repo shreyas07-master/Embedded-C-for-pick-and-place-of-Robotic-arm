@@ -1,1 +1,56 @@
+#include <Servo.h>
 
+Servo base;
+Servo shoulder;
+Servo elbow;
+Servo gripper;
+
+String command = "";
+
+void setup() {
+  Serial.begin(9600);
+
+  base.attach(3);
+  shoulder.attach(5);
+  elbow.attach(6);
+  gripper.attach(9);
+
+  // Initial position
+  base.write(90);
+  shoulder.write(90);
+  elbow.write(90);
+  gripper.write(90);
+}
+
+void loop() {
+  if (Serial.available()) {
+    command = Serial.readStringUntil('\n');
+    command.trim();
+
+    if (command == "PICK") {
+      // Move to pick position
+      base.write(60);
+      shoulder.write(120);
+      elbow.write(140);
+      delay(2000);
+    }
+
+    else if (command == "PLACE") {
+      // Move to place position
+      base.write(120);
+      shoulder.write(80);
+      elbow.write(60);
+      delay(2000);
+    }
+
+    else if (command == "GRIP_CLOSE") {
+      gripper.write(40);
+      delay(1000);
+    }
+
+    else if (command == "GRIP_OPEN") {
+      gripper.write(90);
+      delay(1000);
+    }
+  }
+}
